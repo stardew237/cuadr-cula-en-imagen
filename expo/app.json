@@ -1,13 +1,17 @@
 {
   "expo": {
-    "name": "Untitled",
+    "name": "Mar cuadrícula",
     "slug": "p71f045f28bb9514692cf1fce632dddab",
     "version": "1.0.0",
-    "orientation": "portrait",
-    "icon": "./assets/icon.png",
+    "orientation": "default",
+    "icon": "./assets/icon-rejilla.png",
     "userInterfaceStyle": "automatic",
     "scheme": "p71f045f28bb9514692cf1fce632dddab",
-    "platforms": ["ios", "android", "web"],
+    "platforms": [
+      "ios",
+      "android",
+      "web"
+    ],
     "ios": {
       "supportsTablet": false,
       "requireFullScreen": true,
@@ -24,7 +28,26 @@
       "expo-status-bar",
       "expo-web-browser",
       "expo-image",
-      "expo-font"
+      "expo-font",
+      [
+        "expo-image-picker",
+        {
+          "photosPermission": "Mar cuadrícula abre las fotos que elijas para dibujarles encima la cuadrícula de columnas y filas.",
+          "cameraPermission": false,
+          "microphonePermission": false
+        }
+      ],
+      [
+        "expo-media-library",
+        {
+          "photosPermission": "Mar cuadrícula abre las fotos que elijas para dibujarles encima la cuadrícula de columnas y filas.",
+          "savePhotosPermission": "Mar cuadrícula guarda en tu galería la foto con la cuadrícula cuando pulsas Guardar.",
+          "isAccessMediaLocationEnabled": false,
+          "granularPermissions": [
+            "photo"
+          ]
+        }
+      ]
     ],
     "android": {
       "package": "app.lovable.p71f045f28bb9514692cf1fce632dddab"
