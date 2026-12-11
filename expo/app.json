@@ -1,6 +1,6 @@
 {
   "expo": {
-    "name": "Mar cuadrícula",
+    "name": "Cuadrícula en imagen",
     "slug": "p71f045f28bb9514692cf1fce632dddab",
     "version": "1.0.0",
     "orientation": "default",
@@ -32,7 +32,7 @@
       [
         "expo-image-picker",
         {
-          "photosPermission": "Mar cuadrícula abre las fotos que elijas para dibujarles encima la cuadrícula de columnas y filas.",
+          "photosPermission": "Cuadrícula en imagen abre las fotos que elijas para dibujarles encima la cuadrícula de columnas y filas.",
           "cameraPermission": false,
           "microphonePermission": false
         }
@@ -40,8 +40,8 @@
       [
         "expo-media-library",
         {
-          "photosPermission": "Mar cuadrícula abre las fotos que elijas para dibujarles encima la cuadrícula de columnas y filas.",
-          "savePhotosPermission": "Mar cuadrícula guarda en tu galería la foto con la cuadrícula cuando pulsas Guardar.",
+          "photosPermission": "Cuadrícula en imagen abre las fotos que elijas para dibujarles encima la cuadrícula de columnas y filas.",
+          "savePhotosPermission": "Cuadrícula en imagen guarda en tu galería la foto con la cuadrícula cuando pulsas Guardar.",
           "isAccessMediaLocationEnabled": false,
           "granularPermissions": [
             "photo"
