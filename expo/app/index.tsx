@@ -16,12 +16,23 @@ import {
 } from "react-native";
 import { useSafeAreaInsets } from "react-native-safe-area-context";
 
+import { SegmentedControl } from "@/components/native";
 import { CountField } from "@/components/grid/CountField";
 import { GridPhoto } from "@/components/grid/GridPhoto";
 import { Button } from "@/components/ui/Button";
 import { Text } from "@/components/ui/Text";
 import { useToast } from "@/components/ui/Toast";
-import { fitRect, LINE_COLORS, lineColor, parseCount, squareRows, type LineColorId } from "@/lib/grid";
+import {
+  fitRect,
+  LINE_COLORS,
+  LINE_WIDTHS,
+  lineColor,
+  lineWidth,
+  parseCount,
+  squareRows,
+  type LineColorId,
+  type LineWidthId,
+} from "@/lib/grid";
 import { success, tick } from "@/lib/haptics";
 import { pickerAvailable, pickPhotos } from "@/lib/picker";
 import { saveAvailable, saveGridPhoto } from "@/lib/save";
@@ -51,6 +62,7 @@ export default function GridScreen() {
   const [cols, setCols] = useState(4);
   const [rows, setRows] = useState(3);
   const [colorId, setColorId] = useState<LineColorId>("azul");
+  const [widthId, setWidthId] = useState<LineWidthId>("media");
   const [photos, setPhotos] = useState<Photo[]>([]);
   const [currentId, setCurrentId] = useState<string | null>(null);
   const [box, setBox] = useState({ width: 0, height: 0 });
@@ -63,12 +75,13 @@ export default function GridScreen() {
     AsyncStorage.getItem(SETTINGS_KEY)
       .then((raw) => {
         if (!raw) return;
-        const saved = JSON.parse(raw) as { cols?: number; rows?: number; colorId?: string };
+        const saved = JSON.parse(raw) as { cols?: number; rows?: number; colorId?: string; widthId?: string };
         const c = parseCount(String(saved.cols ?? ""));
         const r = parseCount(String(saved.rows ?? ""));
         if (c) setCols(c);
         if (r) setRows(r);
         if (LINE_COLORS.some((l) => l.id === saved.colorId)) setColorId(saved.colorId as LineColorId);
+        if (LINE_WIDTHS.some((l) => l.id === saved.widthId)) setWidthId(saved.widthId as LineWidthId);
       })
       .catch(() => {})
       .finally(() => setLoaded(true));
@@ -76,13 +89,14 @@ export default function GridScreen() {
 
   useEffect(() => {
     if (!loaded) return;
-    AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify({ cols, rows, colorId })).catch(() => {});
-  }, [loaded, cols, rows, colorId]);
+    AsyncStorage.setItem(SETTINGS_KEY, JSON.stringify({ cols, rows, colorId, widthId })).catch(() => {});
+  }, [loaded, cols, rows, colorId, widthId]);
 
   const isSample = photos.length === 0;
   const photo = photos.find((p) => p.id === currentId) ?? photos[0] ?? SAMPLE;
   const fitted = fitRect(photo.width, photo.height, box.width, box.height);
   const color = lineColor(colorId);
+  const thickness = lineWidth(widthId);
 
   const onCanvasLayout = (e: LayoutChangeEvent) => {
     const { width, height } = e.nativeEvent.layout;
@@ -120,7 +134,7 @@ export default function GridScreen() {
     if (saving) return;
     setSaving(true);
     const uri = typeof photo.source === "number" ? Asset.fromModule(photo.source).uri : photo.source.uri;
-    const result = await saveGridPhoto({ viewRef: photoRef, uri, width: photo.width, height: photo.height, cols, rows, color });
+    const result = await saveGridPhoto({ viewRef: photoRef, uri, width: photo.width, height: photo.height, cols, rows, color, thickness, shownWidth: fitted.width });
     setSaving(false);
     if (result === "saved") {
       success();
@@ -157,6 +171,15 @@ export default function GridScreen() {
         >
           Celdas cuadradas
         </Button>
+      </View>
+
+      <View className="gap-stack">
+        <Text className="text-[13px] leading-[18px] text-muted-foreground">Grosor de la línea</Text>
+        <SegmentedControl
+          options={LINE_WIDTHS.map((w) => ({ label: w.label, value: w.id }))}
+          value={widthId}
+          onChange={setWidthId}
+        />
       </View>
 
       <View className="gap-stack">
@@ -279,7 +302,7 @@ export default function GridScreen() {
                 cols={cols}
                 rows={rows}
                 color={color}
-                thickness={window.width >= 700 ? 2 : 1.5}
+                thickness={thickness}
               />
             ) : undefined}
           </View>

@@ -18,6 +18,26 @@ export function lineColor(id: string): string {
   return (LINE_COLORS.find((c) => c.id === id) ?? LINE_COLORS[0]).value;
 }
 
+/** Line thicknesses the person can pick, in points on screen. */
+export const LINE_WIDTHS = [
+  { id: "fina", label: "Fina", value: 1 },
+  { id: "media", label: "Media", value: 2 },
+  { id: "gruesa", label: "Gruesa", value: 4 },
+  { id: "extra", label: "Extra", value: 7 },
+] as const;
+
+export type LineWidthId = (typeof LINE_WIDTHS)[number]["id"];
+
+export function lineWidth(id: string): number {
+  return (LINE_WIDTHS.find((w) => w.id === id) ?? LINE_WIDTHS[1]).value;
+}
+
+/** The line's thickness in the full-size photo, so the saved image looks like the one on screen. */
+export function scaledThickness(thickness: number, shownWidth: number, imageWidth: number): number {
+  if (shownWidth <= 0) return Math.max(1, Math.round(thickness));
+  return Math.max(1, Math.round((thickness * imageWidth) / shownWidth));
+}
+
 export function clampCount(n: number): number {
   if (!Number.isFinite(n)) return MIN_COUNT;
   return Math.min(MAX_COUNT, Math.max(MIN_COUNT, Math.round(n)));

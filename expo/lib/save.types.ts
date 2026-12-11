@@ -10,6 +10,9 @@ export interface SaveRequest {
   cols: number;
   rows: number;
   color: string;
+  /** Line thickness in points as drawn on screen, and the photo's width on screen. */
+  thickness: number;
+  shownWidth: number;
 }
 
 export type SaveResult = "saved" | "denied" | "unavailable" | "failed";

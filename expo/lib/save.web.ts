@@ -1,10 +1,10 @@
-import { linePositions } from "./grid";
+import { linePositions, scaledThickness } from "./grid";
 import type { SaveRequest, SaveResult } from "./save.types";
 
 export const saveAvailable = true;
 
 /** In the browser there is no gallery: the photo with its grid is drawn at full size and downloaded. */
-export async function saveGridPhoto({ uri, width, height, cols, rows, color }: SaveRequest): Promise<SaveResult> {
+export async function saveGridPhoto({ uri, width, height, cols, rows, color, thickness, shownWidth }: SaveRequest): Promise<SaveResult> {
   try {
     const img = new Image();
     img.crossOrigin = "anonymous";
@@ -21,7 +21,7 @@ export async function saveGridPhoto({ uri, width, height, cols, rows, color }: S
     const ctx = canvas.getContext("2d");
     if (!ctx) return "failed";
     ctx.drawImage(img, 0, 0, w, h);
-    const t = Math.max(2, Math.round(Math.max(w, h) / 600));
+    const t = scaledThickness(thickness, shownWidth, w);
     ctx.fillStyle = color;
     for (const x of linePositions(cols, w)) ctx.fillRect(Math.round(x - t / 2), 0, t, h);
     for (const y of linePositions(rows, h)) ctx.fillRect(0, Math.round(y - t / 2), w, t);
