@@ -1,0 +1,35 @@
+{
+  "configVersion": 0,
+  "apple": {
+    "info": {
+      "en-US": {
+        "title": "Cuadrícula en imagen",
+        "subtitle": "Rejilla para tus fotos",
+        "description": "Pon una cuadrícula sobre tus fotos en segundos.\n\nElige una imagen de tu galería, ajusta el grosor de la línea y escoge el color que mejor se vea sobre ella. Así obtienes una rejilla clara y a tu gusto.\n\nUna cuadrícula te ayuda a estudiar la composición, a copiar un dibujo con proporciones correctas o a revisar la alineación de una foto.\n\nPensada para ser sencilla: añade tu foto, personaliza las líneas y guarda el resultado.\n\nLo que puedes hacer:\n- Añadir fotos desde tu galería\n- Cambiar el grosor de la línea\n- Elegir el color de la línea\n- Guardar la imagen con la rejilla",
+        "keywords": [
+          "dibujo",
+          "foto",
+          "líneas",
+          "guía",
+          "proporción",
+          "composición",
+          "editor",
+          "superponer",
+          "plantilla",
+          "boceto",
+          "galería"
+        ],
+        "promoText": ""
+      }
+    }
+  },
+  "play": {
+    "info": {
+      "en-US": {
+        "title": "Cuadrícula en imagen",
+        "shortDescription": "Añade una rejilla a tus fotos y personaliza el grosor y el color de las líneas.",
+        "fullDescription": "Cuadrícula en imagen te permite superponer una rejilla sobre cualquiera de tus fotos de forma rápida y sencilla.\n\nElige una foto de tu galería con el botón Añadir fotos. Después ajusta el grosor de la línea para conseguir una rejilla fina y discreta o gruesa y bien visible. También puedes cambiar el color de la línea para que destaque sobre cualquier fondo, ya sea una imagen clara u oscura.\n\nPara qué sirve\n\nLa herramienta es útil para quienes dibujan y quieren copiar una referencia respetando las proporciones. También ayuda a fotógrafos a revisar la composición, a comprobar la alineación de horizontes y edificios o a dividir una imagen en partes iguales.\n\nCaracterísticas principales\n\n- Añade fotos desde tu galería.\n- Controla el grosor de la línea.\n- Elige el color de la línea.\n- Guarda el resultado con la rejilla incluida.\n\nUn diseño limpio y directo, sin pasos innecesarios: abres, eliges la foto, personalizas las líneas y listo. Es una forma práctica de trabajar con guías visuales sobre tus imágenes, tanto para dibujo como para fotografía y diseño."
+      }
+    }
+  }
+}
